@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Care Reminder - 20-20-20ルール</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Eye Care Reminder</h1>
+            <p class="tagline">20-20-20ルールで目を守ろう</p>
+        </header>
+
+        <main>
+            <div class="timer-section">
+                <div class="timer-display">
+                    <div class="time" id="timeDisplay">20:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn primary">開始</button>
+                    <button id="pauseBtn" class="btn secondary" disabled>一時停止</button>
+                    <button id="resetBtn" class="btn outline">リセット</button>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h2>📊 統計</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-value" id="todayCount">0</div>
+                        <div class="stat-label">今日</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="weekCount">0</div>
+                        <div class="stat-label">今週</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="totalCount">0</div>
+                        <div class="stat-label">合計</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-toggle">
+                <button id="settingsBtn" class="btn outline">⚙️ 設定</button>
+            </div>
+        </main>
+
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <h2>⚙️ 設定</h2>
+                <div class="setting-group">
+                    <label for="workInterval">ワークタイム (分)</label>
+                    <input type="number" id="workInterval" min="1" max="60" value="20">
+                </div>
+                <div class="setting-group">
+                    <label for="breakInterval">ブレイクタイム (秒)</label>
+                    <input type="number" id="breakInterval" min="5" max="120" value="20">
+                </div>
+                <div class="setting-group">
+                    <label class="switch">
+                        <input type="checkbox" id="soundEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>通知音</span>
+                </div>
+                <div class="setting-group">
+                    <label class="switch">
+                        <input type="checkbox" id="vibrationEnabled" checked>
+                        <span class="slider"></span>
+                    </span>
+                    <span>バイブレーション</span>
+                </div>
+                <div class="modal-actions">
+                    <button id="saveSettings" class="btn primary">保存</button>
+                    <button id="cancelSettings" class="btn outline">キャンセル</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="breakOverlay" class="overlay">
+            <div class="break-content">
+                <div class="eye-icon">👁️‍🗨️</div>
+                <h2>目を休めましょう</h2>
+                <p class="instruction">20フィート（約6m）先を20秒間見てください</p>
+                <div class="break-timer" id="breakTimerDisplay">20</div>
+                <button id="breakDone" class="btn primary">完了</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

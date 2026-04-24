@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="20-20-20ルールで目の疲れを軽減するリマインダーアプリ">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Eye Care Reminder">
+    <title>Eye Care Reminder - 20-20-20ルール</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Eye Care Reminder</h1>
+        <p class="tagline">20-20-20ルールで視疲れを軽減</p>
+        
+        <div id="timer-display" role="timer" aria-live="polite">
+            <div id="time-left" aria-label="残り時間">20:00</div>
+            <div id="timer-label">次のリマインダーまで</div>
+        </div>
+        
+        <div id="controls" role="group" aria-label="タイマーコントロール">
+            <button id="start-btn" aria-label="タイマー開始">開始</button>
+            <button id="pause-btn" aria-label="タイマー一時停止">一時停止</button>
+            <button id="reset-btn" aria-label="タイマーリセット">リセット</button>
+        </div>
+        
+        <div id="stats" role="status" aria-live="polite">
+            <p>今日の達成数: <span id="today-count" aria-label="今日の達成数">0</span></p>
+            <p>今週の達成数: <span id="week-count" aria-label="今週の達成数">0</span></p>
+        </div>
+        
+        <div id="settings-panel" class="hidden" role="dialog" aria-labelledby="settings-title">
+            <h2 id="settings-title">設定</h2>
+            <div class="setting-item">
+                <label for="work-interval">作業間隔 (分):</label>
+                <input type="number" id="work-interval" value="20" min="1" max="60" aria-describedby="work-interval-help">
+                <span id="work-interval-help" class="help-text">1〜60分の間で設定</span>
+            </div>
+            <div class="setting-item">
+                <label for="break-interval">休憩時間 (秒):</label>
+                <input type="number" id="break-interval" value="20" min="5" max="120" aria-describedby="break-interval-help">
+                <span id="break-interval-help" class="help-text">5〜120秒の間で設定</span>
+            </div>
+            <div class="setting-item">
+                <label><input type="checkbox" id="sound-enabled"> 効果音をオンにする</label>
+            </div>
+            <div class="setting-item">
+                <label><input type="checkbox" id="vibration-enabled"> バイブレーションをオンにする</label>
+            </div>
+            <button id="save-settings">設定を保存</button>
+        </div>
+        
+        <button id="open-settings" aria-expanded="false" aria-controls="settings-panel">設定を開く</button>
+        
+        <div id="reminder-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="reminder-title">
+            <div class="modal-content">
+                <h2 id="reminder-title">さあ、目を休めましょう！</h2>
+                <div class="eye-exercise">
+                    <div class="instruction">20フィート先を20秒間見てください</div>
+                    <div class="visual-guide">
+                        <div class="far-point" aria-hidden="true">👁️</div>
+                        <div class="distance-label">20フィート (約6メートル)</div>
+                    </div>
+                    <div class="countdown" id="break-countdown" role="timer" aria-live="polite">20</div>
+                </div>
+                <p class="tip">ポイント: 窓の外や遠くのものを見て、目をリラックスさせましょう</p>
+                <button id="break-complete-btn">休憩完了</button>
+            </div>
+        </div>
+        
+        <!-- Donation Section -->
+        <div class="donation-section" role="complementary" aria-label="サポート">
+            <p class="donation-title">💚 このアプリを気に入りましたか？</p>
+            <p class="donation-subtitle">サポートしていただくと、より良いアプリを作れます</p>
+            <div class="donation-buttons">
+                <a href="https://ko-fi.com/yourname" target="_blank" rel="noopener noreferrer" class="donation-btn kofi" aria-label="Ko-fiでサポートする">
+                    <span class="btn-icon">☕</span>
+                    <span class="btn-text">Ko-fiでサポート</span>
+                </a>
+                <a href="https://www.buymeacoffee.com/yourname" target="_blank" rel="noopener noreferrer" class="donation-btn bmc" aria-label="Buy Me a Coffeeでサポートする">
+                    <span class="btn-icon">❤️</span>
+                    <span class="btn-text">Buy Me a Coffee</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="service-worker.js"></script>
+</body>
+</html>
